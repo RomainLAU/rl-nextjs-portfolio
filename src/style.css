@@ -1,0 +1,310 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #767676;
+  --you: #0d99ff; /* Figma blue */
+  --ciao: #ff5c1a;
+  --gutter: clamp(18px, 3vw, 40px);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101010;
+    --ink: #f1f1ee;
+    --muted: #8f8f8f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+html {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.4 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--you);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---- top & bottom bars ---- */
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--gutter);
+}
+.bar a {
+  text-decoration: none;
+}
+.bar a:hover {
+  text-decoration: underline;
+}
+.name {
+  margin: 0;
+  font: inherit;
+}
+.links {
+  display: inline-flex;
+  gap: 18px;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1fb35a;
+  box-shadow: 0 0 0 0 rgb(31 179 90 / 0.5);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 8px rgb(31 179 90 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(31 179 90 / 0); }
+}
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- the note ---- */
+.note {
+  align-self: center;
+  padding: 0 var(--gutter);
+  max-width: 1280px;
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, min(5.4vw, 8.4svh), 88px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.note p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.chip {
+  white-space: nowrap;
+}
+.chip .logo {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin: 0 0.12em 0 0.04em;
+  vertical-align: -0.04em;
+}
+/* Hover: the same Instrument Serif letters lean (skewX). One font file,
+   so the transition is perfectly continuous. The underline sits on the inner
+   span because text decoration does not reach inside an inline-block. */
+.mail {
+  display: inline-block;
+  text-decoration: none;
+}
+.mail > span {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+  transform-origin: 0 80%;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.mail:hover > span,
+.mail:focus-visible > span {
+  transform: skewX(-11deg);
+}
+.sign {
+  margin-top: 0.4em !important;
+  font-style: italic;
+}
+
+/* ---- Figma-style cursor ---- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+}
+.cursor svg {
+  display: block;
+  width: 18px;
+  height: 22px;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25));
+}
+.cursor path {
+  fill: var(--you);
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.cursor span {
+  position: absolute;
+  left: 15px;
+  top: 17px;
+  padding: 3px 8px 4px;
+  border-radius: 3px 10px 10px 10px;
+  background: var(--you);
+  color: #fff;
+  font: 600 12px/1.2 ui-sans-serif, system-ui, sans-serif;
+  white-space: nowrap;
+}
+/* hide the native pointer only where we draw our own */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+html.has-cursor .cursor.is-on {
+  opacity: 1;
+}
+
+/* ---- selectable words ---- */
+.note {
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* inline blocks: each word's box is exactly one line tall, like a Figma text layer */
+.w:not(.mail) {
+  display: inline-block;
+}
+.w {
+  border-radius: 1px;
+  touch-action: none; /* words can be dragged with a finger */
+}
+/* moved words stay on top of the ones they land on */
+.w.is-moved {
+  position: relative;
+  z-index: 2;
+}
+html.is-tidying .w {
+  transition: translate 0.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.tidy {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.tidy:hover {
+  text-decoration: underline;
+}
+html.has-cursor .w:hover,
+.w.is-sel {
+  outline: 1px solid var(--you);
+  outline-offset: 1px;
+}
+
+/* marquee drawn while dragging */
+.marquee {
+  position: fixed;
+  z-index: 8;
+  border: 1px solid var(--you);
+  background: color-mix(in srgb, var(--you) 9%, transparent);
+  pointer-events: none;
+  display: none;
+}
+.marquee.is-on {
+  display: block;
+}
+
+/* frame around the whole selection, with handles and size */
+.selection {
+  position: fixed;
+  z-index: 9;
+  border: 1.5px solid var(--you);
+  pointer-events: none;
+  display: none;
+}
+.selection.is-on {
+  display: block;
+}
+.selection i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--bg);
+  border: 1.5px solid var(--you);
+}
+.selection i:nth-child(1) { left: -4px; top: -4px; }
+.selection i:nth-child(2) { right: -4px; top: -4px; }
+.selection i:nth-child(3) { left: -4px; bottom: -4px; }
+.selection i:nth-child(4) { right: -4px; bottom: -4px; }
+.selection__size {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--you);
+  color: #fff;
+  font: 600 11px/1.3 ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* click anywhere → ciao */
+.ciao {
+  position: fixed;
+  z-index: 11;
+  pointer-events: none;
+  font: italic 22px/1 'Instrument Serif', Georgia, serif;
+  color: var(--ciao);
+  translate: -50% -50%;
+  animation: ciao 1.5s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes ciao {
+  from { opacity: 1; transform: translateY(0) scale(0.6) rotate(var(--r)); }
+  to { opacity: 0; transform: translateY(-50px) scale(1.3) rotate(var(--r)); }
+}
+
+@media (max-width: 600px) {
+  .bar {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mail > span,
+  html.is-tidying .w {
+    transition: none;
+  }
+  .dot,
+  .ciao {
+    animation: none;
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{lang}}" data-you="{{you}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="author" content="Romain Laurent" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="alternate" hreflang="fr" href="{{urlFr}}" />
+    <link rel="alternate" hreflang="en" href="{{urlEn}}" />
+    <link rel="alternate" hreflang="x-default" href="{{urlFr}}" />
+    <meta http-equiv="Content-Security-Policy" content="{{csp}}" />
+
+    <!-- Sharing: Open Graph (Facebook, LinkedIn, WhatsApp, Slack, Discord…) + X/Twitter -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Romain Laurent" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:title" content="{{ogTitle}}" />
+    <meta property="og:description" content="{{ogDescription}}" />
+    <meta property="og:image" content="{{ogImageUrl}}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ogImageAlt}}" />
+    <meta property="og:locale" content="{{locale}}" />
+    <meta property="og:locale:alternate" content="{{localeAlt}}" />
+    <meta property="profile:first_name" content="Romain" />
+    <meta property="profile:last_name" content="Laurent" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@LeRoiAdibou" />
+    <meta name="twitter:creator" content="@LeRoiAdibou" />
+    <meta name="twitter:title" content="{{ogTitle}}" />
+    <meta name="twitter:description" content="{{ogDescription}}" />
+    <meta name="twitter:image" content="{{ogImageUrl}}" />
+    <meta name="twitter:image:alt" content="{{ogImageAlt}}" />
+
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <style>{{css}}</style>
+    <script type="application/ld+json">{{jsonld}}</script>
+  </head>
+  <body>
+    <header class="bar">
+      <h1 class="name">Romain Laurent</h1>
+      <span class="status"><i class="dot" aria-hidden="true"></i>{{status}}</span>
+    </header>
+
+    <main class="note">
+      <p>
+        {{note}}
+      </p>
+      <p class="sign">{{sign}}</p>
+    </main>
+
+    <footer class="bar">
+      <span class="links">
+        <a href="https://github.com/RomainLAU" rel="me noopener" target="_blank" data-hint="{{githubHint}}">GitHub ↗</a>
+        <a href="{{switchPath}}" hreflang="{{switchLang}}" lang="{{switchLang}}">{{switchLabel}}</a>
+      </span>
+      <button type="button" class="tidy" data-tidy data-hint="{{tidyHint}}" hidden>{{tidy}}</button>
+      <span>{{clock}}, <time data-clock>--:--</time></span>
+    </footer>
+
+    <!-- Figma-style cursor and selection -->
+    <div class="cursor" aria-hidden="true">
+      <svg viewBox="0 0 16 20"><path d="M1 1v15.5l4.3-4.1 2.9 6.6 2.6-1.1-2.8-6.5H14L1 1z" /></svg>
+      <span>{{you}}</span>
+    </div>
+    <div class="marquee" aria-hidden="true"></div>
+    <div class="selection" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="selection__size"></span></div>
+
+    <script>{{js}}</script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+  </body>
+</html>

@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# romain-laurent.fr
 
-## Getting Started
-
-First, run the development server:
+Portfolio d'une page, en HTML/CSS/JS sans framework, servi en statique par Vercel.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node build.mjs                      # génère dist/
+python3 -m http.server -d dist 8000 # aperçu local sur http://localhost:8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aucune dépendance : seul Node est nécessaire. Vercel lance la même commande à chaque push (voir `vercel.json`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Où modifier quoi
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Fichier | Contenu |
+| --- | --- |
+| `src/content.mjs` | Tous les textes FR/EN, le titre et la description pour Google, les textes de partage, les profils publics (`PROFILES`) |
+| `src/page.html` | Le gabarit HTML commun aux deux langues |
+| `src/style.css` | Les styles |
+| `src/script.js` | Curseur façon Figma, sélection et déplacement des mots, horloge, « ciao » |
+| `public/` | Copié tel quel : polices, icônes, images de partage (`og/`), `robots.txt`, manifeste |
+| `build.mjs` | Construit `dist/` (voir ci-dessous) |
 
-## Learn More
+## Ce que fait le build
 
-To learn more about Next.js, take a look at the following resources:
+- Une page par langue : `/` (FR) et `/en` (EN), avec le CSS et le JS intégrés dans le HTML pour éviter toute requête bloquante.
+- SEO : `<title>`, description, URL canonique, liens `hreflang` FR/EN, données structurées JSON-LD (`Person`, `ProfilePage`, `WebSite`).
+- Partage : balises Open Graph et Twitter, image 1200×630 par langue.
+- Sécurité : Content-Security-Policy avec les empreintes (`sha256`) du style et du script intégrés, recalculées à chaque build.
+- `sitemap.xml` daté du jour du build, et une page `404.html`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Les anciennes URLs (`/experience`, `/formations`, `/en/...`, `/fr`) redirigent en 308 vers les nouvelles pages (`vercel.json`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Si tu changes…
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- **les polices** : change aussi leur nom de fichier, elles sont mises en cache un an (`immutable`).
+- **le texte de la page** : pense à mettre à jour les images de partage dans `public/og/` si le titre ou le rôle changent.
